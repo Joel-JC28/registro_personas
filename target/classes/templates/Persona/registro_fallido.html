@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Error de Registro</title>
+
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+
+</head>
+
+<body>
+
+<div class="mensaje">
+
+    <h1>Error en el registro</h1>
+
+    <ul>
+
+        <li th:each="error : ${errors}"
+            th:text="${error.defaultMessage}">
+        </li>
+
+    </ul>
+
+    <a href="/">
+        Volver al formulario
+    </a>
+
+</div>
+
+</body>
+</html>

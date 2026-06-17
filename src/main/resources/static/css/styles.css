@@ -1,0 +1,23 @@
+body{
+    background: #f4f6f9;
+}
+
+.card{
+    border-radius: 15px;
+}
+
+.card-header{
+    font-weight: bold;
+}
+
+.table th{
+    width: 35%;
+}
+
+.btn{
+    min-width: 180px;
+}
+
+h2{
+    margin: 0;
+}

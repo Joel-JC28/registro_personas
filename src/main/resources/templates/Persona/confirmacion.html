@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Confirmación de Registro</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+<div class="container">
+
+    <!-- Barra de navegación -->
+    <nav class="navbar">
+        <a href="/static" class="brand">📋 RegistroPersonal</a>
+        <div class="navbar-links">
+            <a th:href="@{/registro}">Nuevo Registro</a>
+            <a th:href="@{/listado}">Ver Listado</a>
+        </div>
+    </nav>
+
+    <!--Indicador de pasos -->
+    <div class="steps">
+        <div class="step done">
+            <div class="step-num">✓</div> Datos Personales
+        </div>
+        <span class="step-sep">→</span>
+        <div class="step active">
+            <div class="step-num">2</div> Confirmación
+        </div>
+    </div>
+
+    <!--
+        VISTA DE CONFIRMACIÓN
+        Los datos llegan como FlashAttribute desde el Controlador
+        después del redirect (patrón Post-Redirect-Get).
+        Thymeleaf accede a ellos con th:object y expresiones *{...}
+    -->
+    <div class="card success-card" th:object="${personaRegistrada}">
+
+        <!-- ── Ícono de éxito ─────────────────────────────── -->
+        <div class="success-icon">✅</div>
+
+        <h2>¡Registro Exitoso!</h2>
+        <p class="subtitle">
+            Los datos han sido registrados correctamente en el sistema.
+        </p>
+
+        <!-- ── Resumen de datos registrados ──────────────────
+             Se muestra un resumen claro de lo que se guardó.
+             Thymeleaf evalúa *{campo} contra el objeto "personaRegistrada"
+        ─────────────────────────────────────────────────────── -->
+        <div class="data-summary">
+            <h3>📄 Resumen del Registro</h3>
+            <div class="summary-grid">
+
+                <div class="summary-item">
+                    <div class="label">Nombres completos</div>
+                    <div class="value"
+                         th:text="*{nombres} + ' ' + *{apellidos}">Juan Pérez</div>
+                </div>
+
+                <div class="summary-item">
+                    <div class="label">Cédula de Identidad</div>
+                    <div class="value" th:text="*{cedula}">1712345678</div>
+                </div>
+
+                <div class="summary-item">
+                    <div class="label">Fecha de Nacimiento</div>
+                    <div class="value"
+                         th:text="${#temporals.format(personaRegistrada.fechaNacimiento, 'dd/MM/yyyy')}">
+                        01/01/1990
+                    </div>
+                </div>
+
+                <div class="summary-item">
+                    <div class="label">Edad aproximada</div>
+                    <div class="value"
+                         th:text="*{calcularEdad()} + ' años'">34 años</div>
+                </div>
+
+                <div class="summary-item">
+                    <div class="label">Género</div>
+                    <div class="value" th:text="*{genero}">Masculino</div>
+                </div>
+
+                <div class="summary-item">
+                    <div class="label">Estado Civil</div>
+                    <div class="value" th:text="*{estadoCivil}">Soltero</div>
+                </div>
+
+                <div class="summary-item">
+                    <div class="label">Correo Electrónico</div>
+                    <div class="value" th:text="*{correo}">ejemplo@correo.com</div>
+                </div>
+
+                <div class="summary-item">
+                    <div class="label">Teléfono</div>
+                    <div class="value" th:text="*{telefono}">0991234567</div>
+                </div>
+
+                <div class="summary-item" style="grid-column: 1 / -1;">
+                    <div class="label">Dirección</div>
+                    <div class="value" th:text="*{direccion} + ', ' + *{ciudad}">
+                        Av. 6 de Diciembre, Quito
+                    </div>
+                </div>
+
+                <div class="summary-item">
+                    <div class="label">Ocupación</div>
+                    <div class="value" th:text="*{ocupacion}">Ingeniero</div>
+                </div>
+
+                <div class="summary-item">
+                    <div class="label">Nivel de Educación</div>
+                    <div class="value" th:text="*{nivelEducacion}">Tercer Nivel</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ── Contador de registros ──────────────────────── -->
+        <p style="color:#6b7280; font-size:.875rem; margin-bottom: 1.5rem;">
+            Total de registros en el sistema:
+            <strong th:text="${totalRegistros}">1</strong>
+        </p>
+
+        <!-- ── Botones de acción ──────────────────────────── -->
+        <div class="confirm-actions">
+            <a th:href="@{/registro}" class="btn btn-primary">
+                ➕ Registrar otra persona
+            </a>
+            <a th:href="@{/listado}" class="btn btn-outline">
+                📋 Ver todos los registros
+            </a>
+        </div>
+
+    </div>
+
+</div>
+</body>
+</html>
